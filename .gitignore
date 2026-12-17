@@ -1,0 +1,10 @@
+*.csv
+!numerical_audit.csv
+!refinement.csv
+!reference.csv
+!matched_reference.csv
+tables/
+figures/
+__pycache__/
+*.pyc
+.venv/
