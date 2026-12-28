@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-19T11:46:04.883096+00:00",
+  "fit_forecast_s": 1.2576302999950713,
+  "hashes": {
+    "PROTOCOL.json": "05f6eea28ae96dfca2b0e4fc3c5a4503a35e4937bb8611e7d4545867b79264c9",
+    "registration.json": "cb1b4da655d5a537491a648f6b664d4ed7f9daefdcfd412f9abfaf8de385108b",
+    "history.csv": "f37a031ffea7c96a46fee5814ff61a18d853e1799eda81be3b8efa457567eebe",
+    "models.py": "7650e6cb8a58dacf5f5103baf58ac9c67f5bcfb0cf0eb9dea07c85fa98c2ebb4",
+    "method.json": "982e46af5ada1420703a2317c10265256ffa8f7ebb594f7ed356d274093e5a15",
+    "probes.py": "a4f6ed3349c9238e6de8fd5ae4a614f82cd6953a7be82c7123753a1045621069",
+    "equity.py": "d50d55abb283ab5e7c231343dd9097433774eb022ed828a6c101f0197805be64",
+    "decision.py": "7ec4bc67c9a887a61cfffba64f185d957705c90ae35b5581e13c779e242c21e7",
+    "confirm_inputs.json": "bd50ae526f5679fe894183696c55c7f7dbc6a9597f388932338e488b4394126f",
+    "predictions.csv": "b9a1371bdfb338fd3087393d0ae2a1c31a5ba629d2df530a83da4eec5ac46649",
+    "pred_fields.csv": "a043c491c92873b87c2d00349e14e3d520c49dc2821e8fbef8e2d049dcdddbb6"
+  },
+  "observations": 36,
+  "portable": "Paths redacted. Original digest record retained in provenance."
+}

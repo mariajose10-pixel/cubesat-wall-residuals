@@ -1,0 +1,523 @@
+{
+  "utc": "2026-12-19T10:16:10.610791+00:00",
+  "inputs": {
+    "6U": {
+      "cad": "FULL.step",
+      "parts_directory": "INDIVIDUAL_STEP_PARTS",
+      "ansys_executable": "AnsysWBU.exe",
+      "material_name": "Artemis_Al6061T6_Nominal",
+      "material": {
+        "nominal_alloy": "6061-T6 research assumption; rounded elastic properties, no certified strength allowables",
+        "E_Pa": 69000000000,
+        "nu": 0.33,
+        "density_kg_m3": 2700
+      },
+      "mesh_mm": 4.4,
+      "thickness_divisions": 3,
+      "node_budget": 127000,
+      "payload": {
+        "mass_kg": 9.0,
+        "cg_m": [
+          0.001,
+          0.001,
+          0.20313000000000003
+        ],
+        "box_dimensions_m": [
+          0.2063,
+          0.08,
+          0.24
+        ]
+      },
+      "support_variant": "bottom_interface",
+      "reference_force_N": 1.0,
+      "reference_length_m": 0.1,
+      "unit_acceleration_m_s2": 1.0,
+      "modes": 6,
+      "candidates": {
+        "border_mm": 6.0,
+        "x_brace_widths_mm": [
+          34.0,
+          36.0,
+          38.0
+        ],
+        "simp_thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "minimum_frequency_ratio": 0.9,
+        "maximum_compliance_ratio": 3.0,
+        "maximum_equilibrium_relative_error": 0.01,
+        "maximum_mass_relative_error": 0.02
+      },
+      "classification": "Research benchmark, not flight qualification. Payload, fixtures, material properties and generalized loads are declared assumptions.",
+      "contact_formulation": "AugmentedLagrange",
+      "render_native_figures": false,
+      "include_local_pressure": true,
+      "include_distributed_pressure": true,
+      "wall_segment_lengths_mm": [
+        2.0
+      ],
+      "wall_study": {
+        "border_mm": 6.0,
+        "envelope_thickness_mm": 2.0,
+        "pitch_mm": [
+          16.0,
+          22.0
+        ],
+        "web_width_mm": [
+          1.8,
+          3.0
+        ],
+        "open_web_depth_mm": [
+          1.2,
+          2.0
+        ],
+        "closed_skin_mm": [
+          0.8,
+          1.2
+        ],
+        "families": [
+          "OPEN_ORTHOGRID",
+          "OPEN_TRIANGULAR",
+          "OPEN_HEXAGONAL",
+          "OPEN_ROUND_STAGGERED",
+          "SKIN_ORTHOGRID",
+          "SKIN_TRIANGULAR"
+        ],
+        "frequency_retention_levels": [
+          0.7,
+          0.8,
+          0.9
+        ],
+        "global_compliance_ratio_limit": 3.0,
+        "local_compliance_ratio_limit": 5.0,
+        "mesh_change_tolerance": 0.05,
+        "classification": "Deterministic balanced architecture/size exploration. No launch specification, experimental calibration or global topology optimum."
+      },
+      "cad_parts": [
+        "DESIGN_SIDE_XM.step",
+        "DESIGN_SIDE_XP.step",
+        "DESIGN_SIDE_YM.step",
+        "DESIGN_SIDE_YP.step",
+        "KEEP_BOTTOM_INTERFACE.step",
+        "KEEP_RAIL_XM_YM.step",
+        "KEEP_RAIL_XM_YP.step",
+        "KEEP_RAIL_XP_YM.step",
+        "KEEP_RAIL_XP_YP.step",
+        "KEEP_TOP_INTERFACE.step"
+      ],
+      "candidate_name": "ORTHO_165_WIDE",
+      "cad_qa_mass_kg": 2.1262175283815927,
+      "envelope_mm": [
+        226.3,
+        100.0,
+        366.0
+      ],
+      "rail_mm": 8.5,
+      "payload_holes_xy_mm": [
+        [
+          -101.15,
+          -22
+        ],
+        [
+          -101.15,
+          22
+        ],
+        [
+          101.15,
+          -22
+        ],
+        [
+          101.15,
+          22
+        ],
+        [
+          -22,
+          -38.0
+        ],
+        [
+          -22,
+          38.0
+        ],
+        [
+          22,
+          -38.0
+        ],
+        [
+          22,
+          38.0
+        ]
+      ],
+      "payload_hole_area_mm2": 50.89380098815465,
+      "wall_exterior_mm": {
+        "DESIGN_SIDE_XM": -106.65,
+        "DESIGN_SIDE_XP": 106.65,
+        "DESIGN_SIDE_YM": -43.5,
+        "DESIGN_SIDE_YP": 43.5
+      },
+      "export_body_mesh": false,
+      "pad_mesh_mm": 1.75,
+      "scenario": "heavy_bottom",
+      "scale": "6U",
+      "cad_id": "FULL",
+      "assembly_setting": "TOP_BONDED",
+      "mount_model": "top_holes",
+      "joint_model": "bonded_continuous",
+      "rack_levels_mm": [
+        73.2,
+        146.4,
+        219.6,
+        292.8
+      ],
+      "joint_levels_mm": [
+        54.9,
+        102.48,
+        142.74,
+        223.26,
+        263.52,
+        311.09999999999997
+      ],
+      "part_sha256": {
+        "DESIGN_SIDE_XM.step": "633ea7ba6374059528af20c0cd5546b991cceb6a8e1de4c8b42f16ed6ea934b8",
+        "DESIGN_SIDE_XP.step": "bc92652e9819951f298260bf099888e60b23a4e8dee7e9a31ae6131a72cbb40c",
+        "DESIGN_SIDE_YM.step": "442c7b13986a7841259cbe419d4f08c26b2b247d9b31efb11976c08c00ff4ce0",
+        "DESIGN_SIDE_YP.step": "983ded7032bf786bea3da6eb93af2eed561156a2d4be283ebc706fc5360a486b",
+        "KEEP_BOTTOM_INTERFACE.step": "c437f8d5f646ecd59bfca713231cdc348429d65f9c9c8a0f5366b1533e31656a",
+        "KEEP_RAIL_XM_YM.step": "752bb7b5417ce33afcc5fceb3fde1c9582aa2eeb258dcea223d35794e2e8c566",
+        "KEEP_RAIL_XM_YP.step": "f365027585b6d35b089ba72fca7ecf2ccf48bda18555ed2ed0593ff77d7e9365",
+        "KEEP_RAIL_XP_YM.step": "d4690c6f201369245c72ee77c9a34f38e94c3ea102da6f69acaf9e3720f26fa2",
+        "KEEP_RAIL_XP_YP.step": "458077c858bc006701e370154477892d60b65875d714a44eda1d8b5283ea6463",
+        "KEEP_TOP_INTERFACE.step": "b6d16d40290639315c9019a839c5bb8beae3cef78b412ca51ad333b90bc4ce35"
+      },
+      "native_sources": {
+        "native_doe.py": "cdaafc842ff0764abc5d5449cf3d82e5b97eb8f52ef23e8ab08253d2b59f107a",
+        "native_mounts.py": "5781bf612c9cd3476ac3a10458205cff5ae5ca459c00140316736fc5b8fb5e8d",
+        "mechanical_core.py": "9eda5ffeeb38a09f763329faef70e44d8b5c001e1c8ec54df4ed301d311b7a80",
+        "material.xml": "990b574a80e73eed45da9cfb7eec6f365c61b9cac5e0f431853264bfc218f4ab"
+      },
+      "mesh_recipe": "linear_multizone",
+      "manual_wall_sweep_caps": true,
+      "native_source_directory": "native_mz_r4",
+      "expected_wall_volumes_mm3": {
+        "DESIGN_SIDE_XM": 58764.0,
+        "DESIGN_SIDE_XP": 58764.0,
+        "DESIGN_SIDE_YM": 148184.40000000002,
+        "DESIGN_SIDE_YP": 148184.4
+      },
+      "requested_solver_cores": 4,
+      "surface_loads_as_forces": true,
+      "geometry_revision": "Official modular wall correction; prescribed1x1/1x3/2x3 topology; constant2mm; full10-body assembly; no physical launch loads."
+    }
+  },
+  "sizes": {
+    "6U": {
+      "samples": [
+        {
+          "name": "T01",
+          "family": "T01",
+          "role": "test",
+          "block": 1,
+          "opening": 0.091,
+          "raw": [
+            -0.31497626158427666,
+            -0.17677163050292272,
+            0.5157075936086866,
+            -0.14093530051276887,
+            0.19671656942619292,
+            -0.503570775016883,
+            -0.5775212689200518
+          ]
+        },
+        {
+          "name": "T02",
+          "family": "T02",
+          "role": "test",
+          "block": 1,
+          "opening": 0.103,
+          "raw": [
+            0.27060269087434347,
+            -0.2376745546079358,
+            0.5338802978682348,
+            -0.36494309289802995,
+            -0.16406665362351705,
+            0.023731238585540028,
+            -1.1306846879251493
+          ]
+        },
+        {
+          "name": "T03",
+          "family": "T03",
+          "role": "test",
+          "block": 1,
+          "opening": 0.091,
+          "raw": [
+            -0.7511785502755655,
+            0.3074979839546519,
+            -0.20467296009407332,
+            0.21865174827350983,
+            0.3257277841324243,
+            0.24405806805894562,
+            -0.07112241865187695
+          ]
+        },
+        {
+          "name": "T04",
+          "family": "T04",
+          "role": "test",
+          "block": 1,
+          "opening": 0.103,
+          "raw": [
+            0.10176796066595872,
+            0.047729900026897885,
+            -0.38030228407947897,
+            0.2578061390770048,
+            -0.048871926840604075,
+            0.4601891246522253,
+            0.776085359409333
+          ]
+        },
+        {
+          "name": "T05",
+          "family": "T05",
+          "role": "test",
+          "block": 1,
+          "opening": 0.076,
+          "raw": [
+            -0.17627596649107666,
+            0.14706139716530917,
+            -0.5366210001526165,
+            0.03829795213282763,
+            0.06514554084454846,
+            -0.2447081502978235,
+            1.0997993180740138
+          ]
+        },
+        {
+          "name": "T06",
+          "family": "T06",
+          "role": "test",
+          "block": 1,
+          "opening": 0.076,
+          "raw": [
+            0.675305115084743,
+            -0.05002720981430382,
+            0.01421805838365248,
+            -0.04032553852533772,
+            -0.3549304700486269,
+            -0.10572315012283226,
+            0.26506814890722025
+          ]
+        },
+        {
+          "name": "T07",
+          "family": "T07",
+          "role": "test",
+          "block": 2,
+          "opening": 0.076,
+          "raw": [
+            0.7679768791543398,
+            0.2803363122674563,
+            -0.25739358396306583,
+            0.2378169950114029,
+            -0.3235632578404638,
+            0.04880713302076254,
+            -0.35624388166011295
+          ]
+        },
+        {
+          "name": "T08",
+          "family": "T08",
+          "role": "test",
+          "block": 2,
+          "opening": 0.103,
+          "raw": [
+            0.33147425263547436,
+            -0.1531970779762887,
+            0.46955080752917416,
+            0.312717368336115,
+            -0.20187344433511042,
+            0.4347289540026859,
+            0.9043721495663652
+          ]
+        },
+        {
+          "name": "T09",
+          "family": "T09",
+          "role": "test",
+          "block": 2,
+          "opening": 0.091,
+          "raw": [
+            0.099570091652951,
+            0.11310033895663668,
+            0.7429473650898444,
+            -0.0695455359957467,
+            -0.11307448847351646,
+            0.29409457301732544,
+            0.7096461778602976
+          ]
+        },
+        {
+          "name": "T10",
+          "family": "T10",
+          "role": "test",
+          "block": 2,
+          "opening": 0.103,
+          "raw": [
+            -0.6642319554277162,
+            -0.014509493291579112,
+            0.05693898835689056,
+            0.10629372835038668,
+            0.12649682815488966,
+            -0.3853270806532673,
+            0.15169550987787847
+          ]
+        },
+        {
+          "name": "T11",
+          "family": "T11",
+          "role": "test",
+          "block": 2,
+          "opening": 0.091,
+          "raw": [
+            -0.042132366399559064,
+            0.07750661369249258,
+            -0.27645362695358683,
+            -0.1991801151956397,
+            0.29717799264551087,
+            -0.30830674090076654,
+            -0.8915176235091499
+          ]
+        },
+        {
+          "name": "T12",
+          "family": "T12",
+          "role": "test",
+          "block": 2,
+          "opening": 0.076,
+          "raw": [
+            -0.3089349064155024,
+            -0.2524955224972517,
+            -0.5908263741130454,
+            -0.35962320559488936,
+            0.15707751801554753,
+            -0.03213232761074543,
+            -0.5682902019625086
+          ]
+        },
+        {
+          "name": "T13",
+          "family": "T13",
+          "role": "test",
+          "block": 3,
+          "opening": 0.076,
+          "raw": [
+            0.5616658698378603,
+            -0.22406714404296854,
+            -0.20128104312998119,
+            0.3542689514092957,
+            0.11857040014314228,
+            0.2128230588200075,
+            -0.7361909262259715
+          ]
+        },
+        {
+          "name": "T14",
+          "family": "T14",
+          "role": "test",
+          "block": 3,
+          "opening": 0.103,
+          "raw": [
+            0.43244625940017445,
+            0.1136801675279353,
+            0.46898640128940833,
+            -0.05886212215434892,
+            -0.046380774323705035,
+            -0.22634628705804336,
+            -1.0180505020021846
+          ]
+        },
+        {
+          "name": "T15",
+          "family": "T15",
+          "role": "test",
+          "block": 3,
+          "opening": 0.076,
+          "raw": [
+            -0.5450428290323953,
+            -0.006966737232460809,
+            -0.48851301546369486,
+            0.14610318483225354,
+            -0.27829470691536967,
+            -0.4196048798083251,
+            1.0038557763240505
+          ]
+        },
+        {
+          "name": "T16",
+          "family": "T16",
+          "role": "test",
+          "block": 3,
+          "opening": 0.091,
+          "raw": [
+            -0.06737645862783075,
+            -0.18656536634301038,
+            0.040457894877697465,
+            0.09860237038676012,
+            0.20894140379914267,
+            0.1251160095999377,
+            0.23098856957637307
+          ]
+        },
+        {
+          "name": "T17",
+          "family": "T17",
+          "role": "test",
+          "block": 3,
+          "opening": 0.091,
+          "raw": [
+            -0.4151974510262293,
+            0.04652536320107118,
+            -0.5860997535151993,
+            -0.3627089836008521,
+            0.34570447616454714,
+            0.5090848150003314,
+            -0.02030359847222026
+          ]
+        },
+        {
+          "name": "T18",
+          "family": "T18",
+          "role": "test",
+          "block": 3,
+          "opening": 0.103,
+          "raw": [
+            0.19583070544129672,
+            0.21700189613105142,
+            0.6317063180799563,
+            -0.15081790478033572,
+            -0.1703238006067027,
+            -0.06361578332492966,
+            0.8123675544750749
+          ]
+        }
+      ]
+    }
+  },
+  "design": "Prospective confirmation. Three independent six-wall libraries with distinct seeds 20261219..21. Each contains two new contour vectors at each of three fractions 7.6,9.1,10.3 percent. One aperture per independent family. No response selection, no substitution. Same ten-body assembly protocol as N, one 12 mm MAPDL provisional matrix model for both mounts, two Mechanical 4.4 mm three layer solutions per geometry. QA and pre-solve remesh only. Do not change the archived N results.",
+  "purpose": "N has become development data for residual uncertainty only. Fitted predictors use only the archived 17 source 3U cases and six upper 6U calibration geometries. No T outcomes used to tune, fit or design the policies. Generate and lock forecasts and policy code before first detailed T solution. All candidate Mechanical solutions obtained to score policies offline against exact finite-set feasible mass. Reuse original solid references. Unit static probes and modes only.",
+  "primary": "Paired comparison of mean missed mass saving (g), adaptive versus original load network, equal weights for three libraries and both mounts. Up to two checks. Uniform 40 x 50 midpoint requirement grid on [0.88,0.92] by [1.25,1.75]. Report by block and mount as repeated conditions, no p-values across grid cells. No positive result assumed. Report worst and mean checks, runtime, probability of recovering best mass within 1 mg. FULL fallback.",
+  "policy": "First visit as in original among predicted feasible sorted by mass then log margin then ID. If empty use maximum expected recovery over all candidates. Upon failure use second visit with greatest expected saving, including exclusions. Upon success only a strictly lighter candidate with >=20% empirical chance of passage is eligible. The adaptive policy shifts historical signed log truth/prediction error vectors halfway toward the observed first residual relative to their mean, tapered by distance in predicted log F and log R. Compare with same rule without this shift. Use only first inspected response for adaptation. Hold forecasts fixed. Exact constants and tie rule in hashed source before T evaluation.",
+  "secondary": "Nominal .90/1.50, pooled 18 designs, 80 x 100 grid and mesh audit. Include reference rank and hard reject, peak NN, matched capacity peak with complete 17-vector, load NN, independent ridge, GP and offset. Compare ablation of adaptive conditioning, and charging equal checks versus solver wall time, including reuse and training. Refined N cases never alter nominal truth.",
+  "sources": {
+    "A6_Prospective\\blind.json": "a4a08e51bbbb821d1d207ae297766db53411f1ebef4c48fb81ee30f42b69710f",
+    "A6_Prospective\\release.json": "5d7f951c62aee47c707a36b6a8c18c67af501dd621f028ed494177720b438e53",
+    "A6_Prospective\\tables\\per_design.csv": "a4703e7f54ab78deca66ff212dc787983809728f2776bdcfd0076821e10ab9fd",
+    "A6_Prospective\\truth.json": "3cf27fa6919ae33cbbcbf44dc52e79225af5d6952a4b46db02410c806e91e465",
+    "A6_Prospective\\method.json": "982e46af5ada1420703a2317c10265256ffa8f7ebb594f7ed356d274093e5a15",
+    "A6_Prospective\\locked.json": "01377434eec4ba59ee3dfb4aba611584f9bf25f142809fd0e85881f63f83c603",
+    "Artemis_residual_FULL\\features.json": "7b8001a7dbe9860ab44bcae92394ddc7e3f894426a1021400aea05afbd87143b",
+    "Artemis_residual_FULL\\PROTOCOL.json": "d7aeabd63a64137f09b01b170f900f8c5b38646a67c9f9ac5faf422c5d1756ca",
+    "Artemis_Revision_20261218\\rack\\6U\\FULL\\verified.json": "695da32da49f76aca7e583cd9b0f49ffca046886f30ea68957cd41fc20a3ad93"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "time": "2026-12-16T09:18:01.789379+00:00",
+  "scope": "Frozen before any target calibration or W outcome. Explicit analytical FULL factor, neither physical validation nor error free reference.",
+  "inputs": [
+    "q/.08",
+    "-log(f_c/f0_c)/.08",
+    "log(max U/U0)/.32",
+    "log(max local U/U0)/.32",
+    "log(max distributed U/U0)/.32",
+    "log(max moment U/U0)/.20"
+  ],
+  "responses": [
+    "log(f_m/f0_m) - log(f_c/f0_c)",
+    "log(R_m) - log(R_c)"
+  ],
+  "scale": [
+    0.005,
+    0.02
+  ],
+  "network": "Five fixed initializations. 6 inputs -> 4 tanh units -> 2 linear residuals, scaled by q/.08. Features centered on 1. All source parameters trained on 17 3U cases using regularized least squares. Transfer by a ridge update of final weights and bias on local examples. No W training or tuning. Equal design weights.",
+  "seeds": [
+    112,
+    314,
+    719,
+    811,
+    903
+  ],
+  "hidden": 4,
+  "penalty": 0.75,
+  "update": 0.5,
+  "controls": "Raw screen. FULL ratio. Local mean. Local least squares through zero vs q and versus log degradation separately. Anchored linear ridge. Anchored GP with RBF kernel exp(-squared distance/2). Ridge and GP use source prior then local update. Frozen network. Random feature ablation. No FULL correction (unanchored log native/raw neural discrepancy). Strict 15 source cases with direct solver set explicitly. NN fitted locally only. Nonlinear contribution requires beating simpler controls.",
+  "outcomes": "Per size and target n=6 primary absolute log error x100 and paired difference vs FULL factor, exact two sided sign flip descriptive over layout means (6 clusters). n=0 secondary. Also report Hz, absolute R, envelope changes, signed bias, six equal mass pairs per size, risk among accepted, coverage, abstention, top two audited decisions and costs. Tie break by larger minimum normalized log slack then name after mass rounded to 1 mg. No tuning thresholds.",
+  "sensitivity": "All 64 subsets per size, report ranges and mean, not confidence intervals. Optional independent optional analyses reported as exploratory."
+}

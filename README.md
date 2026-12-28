@@ -1,34 +1,56 @@
-# CubeSat wall selection across load cases
+# Neural residual learning with adaptive finite element verification for structural optimization of CubeSat walls
 
-This repository reproduces the statistical and design comparisons from **recorded** finite element responses. The data comprise 56 nominal assemblies, with one solid reference per size, 17 source designs in 3U, and six calibration plus twelve held out designs in each of 1U and 6U. The two openings of one layout form a cluster. No spacecraft qualification or measured launch loads are implied.
+**Maria Cortez-Huaycho, Chen Shenyan and Huang Hai**  
+School of Astronautics, Beihang University
 
-## Quick start
+[Open the executed Jupyter notebook](CubeSat_wall_optimization.ipynb) · [Analysis and data](study/) · [Data dictionary and replay guide](study/README.txt)
 
-Use Python 3.11 or later with assertions enabled. The package versions in requirements.txt record the tested Python 3.14 environment. To reproduce it, run the following commands from the extracted directory.
+This repository accompanies the submitted study. The notebook reconstructs Tables 1–5 from archived finite element responses and compares three verification rules. It separates the matched 1U, 3U and 6U comparisons from the independent 6U test.
+
+## Run the notebook
+
+Download this repository with **Code → Download ZIP** and extract it, or clone it with Git. From the repository root in a fresh Python 3.14 environment, run
 
 ```sh
-python -m pip install -r requirements.txt
-python -B reproduce.py --plots
+python -m pip install -r requirements-notebook.txt
+python -m jupyter lab CubeSat_wall_optimization.ipynb
 ```
 
-Omit --plots for the numerical comparison alone. No ANSYS installation or network connection is needed after dependencies are installed. The script regenerates CSV files and tables/ in place. Plots are written as PDF and PNG to figures/. Keep the input files byte identical for the method checksum. On a different numerical stack a nonlinear fit can change. Inspect any failed tolerance check before interpreting results.
+Choose **Run → Run All Cells**. Expect **PASS | Five tables and paired decision checks**. The notebook verifies all 201 files against the release manifest before using a temporary copy. Set `EXPORT_TABLES = True` in the final cell to save the five CSV files. You can also run the notebook beside an original copy of `ESM_2.zip` with the same dependencies. It automatically uses the local study directory when both inputs are present.
 
-## Data and scope
+## Reproduce the results without Jupyter
 
-* features.json holds the opening fraction, structural mass (kg), STEP digest, frequency (Hz), 17 solid strain energies (J), time (s) and simulation metadata. It excludes the Mechanical test labels. outcomes.json supplies these after prediction. The source and calibration rows have both fidelities. Each size starts with FULL.
-* Load order is force X, Y, Z (1 N), moment X, Y, Z (0.1 N m), base acceleration X, Y, Z (1 m/s²), four local wall probes and four distributed wall probes (each 1 N). Divide each response by its own FULL value before taking the maximum R. F is the first frequency divided by its FULL value. The nominal study requires F ≥ 0.90 and R ≤ 1.50.
-* walls.json contains plot outlines in mm for the independent side walls. numerical_audit.csv and refinement.csv contain recorded audit data. The latter summarizes four additional native solves, the selected design and its solid reference at each target size.
-* This is the response dataset and analysis code. The commercial solver, full project trees, solid CAD and mesh files are outside this repository. Replaying the data cannot establish experimental validity.
-* method.json and design_lock.json preserve the primary estimator specification and its original checksum. The scripts are portable extracts. Historical acquisition programs are excluded. This package supports computational replay, not independent certification of the chronology.
+Run in a writable copy of the repository. The script writes generated tables to subdirectories, including `study/article_tables/`. The last line should be **PASS**.
 
-## Outputs and checks
+```sh
+cd study
+python -m pip install -r requirements.txt
+python -B replay.py
+```
 
-1. models.py, forecast.py, gate.py and probes.py fit the networks, baselines and secondary models. The target frequency is shared in the comparisons between individual load models. Reference predictions are never inputs to training.
-2. assessment.py and diagnostics.py reconstruct decisions, timing and paired errors. The script checks five quantities in each of 74 recorded endpoint rows in reference.csv. The 64 subsets per target are sensitivity analyses of the same six calibration cases.
-3. stresscheck.py, matched.py and comparison.py are retrospective. The first checks simple slopes and offsets. The second holds hidden features fixed and checks 12 results against matched_reference.csv. The last varies requirements on a 41 × 51 grid, with verification of up to two candidates and a conditional third check after two failed checks. The additional checks use recorded outcomes. They do not simulate new hardware.
-4. tables/assemblies.csv, energy.csv, per_layout.csv, endpoints.csv, sensitivity.csv, paired.csv, governing.csv, matched.csv and requirements.csv cover the main quantitative claims. In the last file the mean gap includes a zero saving when no inspected candidate passes. A successful recovery permits 1 mg in mass ties. These grid fractions are descriptive and do not estimate reliability.
-5. Figures 01–09 carry descriptive filenames. Their numbering follows the script history. The method named neural corrects the maximum directly. The method named probeNN corrects each response first. A value of n = 0 always includes the target FULL reference.
+The tested environment used Windows, Python 3.14.3, NumPy 2.4.3 and SciPy 1.17.1. Keep assertions enabled. Do not resave input CSV files in a spreadsheet. The replay refits the models, checks decision summaries with an absolute tolerance of 1e-6 and compares the manuscript tables at their printed precision. If a numerical check fails, inspect the environment and the reported discrepancy before interpreting the result.
 
-## Interpretation
+## Scope of replication
 
-For six local examples the individual load correction reduces mean envelope error in both sizes. A simpler correction can recover the same best nominal mass. The largest missed saving under changed requirements occurs near a binding energy constraint. These results concern a finite library and idealized supports.
+| Question | Study sample | Reproduced output |
+| --- | --- | --- |
+| Which walls meet the nominal constraints? | 12 matched designs per size plus six further 3U designs | Reference properties, feasible selections and structural mass saved |
+| Does improved prediction change selection? | 17 perforated 3U training designs and 36 matched test designs | Frequency and energy errors, missed savings and checks |
+| Which decisions survive mesh refinement? | Four 6U designs, two attachments and three paired mesh sizes | Frequency margins and energy ratios |
+| Does updating help beyond reopening? | 18 separate 6U designs in three libraries with two attachments | Fixed, Reopen and Adaptive decisions, costs and sensitivity to requirement grid resolution |
+
+The matched selections save **4.68%, 5.19% and 5.41%** of reference structural mass at nominal resolution. For the load network in the independent 6U test, mean missed saving falls from **1.920 g** with a fixed list to **0.038 g** when the list can reopen and **0.032 g** with adaptive updating on the primary grid. Reopening explains most of this change. The incremental ordering reverses on the finer requirement grid.
+
+The 12,000 primary settings per model and rule are quadrature points evaluated on a finite set of geometries. They share the same recorded responses. Times are reconstructed analysis costs under the assumptions in the study. No new ANSYS solve or network connection is required after setup. The normalized loads and numerical checks do not establish flight qualification.
+
+## Files and provenance
+
+- [replay.py](study/replay.py) runs the full numerical analysis. [article.py](study/article.py) constructs and checks the tables.
+- [scale](study/scale/) contains training, prediction and design selection across sizes. [integrated](study/integrated/) evaluates alternative model representations.
+- [core](study/core/) contains the independent verification study, mesh comparisons and cost analyses. [records](study/records/) and [expected](study/expected/) hold reference outputs for verification.
+- [MANIFEST.sha256](study/MANIFEST.sha256) lists file checksums. The source scripts, inputs and results match Online Resource 2 byte for byte. The public README omits the contact block, and its checksum has been updated. The original supplement ZIP has SHA-256 `bb75a05846f5f60d2b3446f2e99a25964d5b4a097fd0f68b5bda95d30b89112b`.
+- Online Resource 1 describes the finite element formulation and verification protocol. Native solver files, proprietary software and the manuscript are outside this distribution.
+
+## Earlier benchmark
+
+The [earlier benchmark](README_legacy.md) and its original scripts remain at the repository root for existing users. Its `reproduce.py` and root `requirements.txt` belong to that earlier analysis. Use the notebook above or `study/replay.py` for the submitted results.

@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-21T04:14:15.800055+00:00",
+  "forecast_s": 0.7853707000031136,
+  "old_W_drift": 2.220446049250313e-16,
+  "digests": {
+    "method.json": "982e46af5ada1420703a2317c10265256ffa8f7ebb594f7ed356d274093e5a15",
+    "models.py": "7650e6cb8a58dacf5f5103baf58ac9c67f5bcfb0cf0eb9dea07c85fa98c2ebb4",
+    "probes.py": "a4f6ed3349c9238e6de8fd5ae4a614f82cd6953a7be82c7123753a1045621069",
+    "equity.py": "d50d55abb283ab5e7c231343dd9097433774eb022ed828a6c101f0197805be64",
+    "design_lock.json": "f196f332c07ef84f1ac2851f0627601ff9d657467ce1883ba61cbfdcd38fa3f4",
+    "forecast21.py": "5f51aab444d0b79e77e3166f561a793b7c5701822ac38fea2af0f3eec613cb5a",
+    "forecast.csv": "b463c7774fc2db958ef4075060e24ed6c22361318102a9c19b4ffa6ce4dbef76",
+    "individual.csv": "75a28d04c3f2b1ce4c5497cc630b6460d95bbe5781062ed60e15276989074aab",
+    "blind.json": "5fab1bad8ae45ba8068b1aede9de689e3f2730df4dc320824dd3bf36d3f3b51f",
+    "PROTOCOL.json": "11e3c6b0b719bc7259b0f5c42b9149661d798638d24d9d14e0bc4c5cf0ad16bc",
+    "registration.json": "49687d51b3ed3e61fb0c02fea31c557e7490042daf7cf24641d330c5f2aea6d3",
+    "plan.py": "7dd4a7b8e1ef8fbeb1d00f6b25e38e6c906ebb46342972d66964466e19e9ec8c"
+  }
+}

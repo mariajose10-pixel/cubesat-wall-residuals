@@ -1,0 +1,10 @@
+﻿Model,Rule,Loss (g),Worst (g),Best (%),Checks,Time (min)
+Peak NN,Fixed,2.550,101.69,95.13,0.763,13.15
+Peak NN,Reopen,0.039,101.69,99.81,1.336,16.43
+Peak NN,Adaptive,0.039,101.69,99.81,1.334,16.42
+Load NN,Fixed,1.920,101.69,95.87,0.776,13.23
+Load NN,Reopen,0.038,101.69,99.89,1.329,16.39
+Load NN,Adaptive,0.032,84.93,99.84,1.326,16.38
+Ridge,Fixed,1.359,101.69,96.71,0.791,13.30
+Ridge,Reopen,0.037,101.69,99.90,1.333,16.43
+Ridge,Adaptive,0.045,101.69,99.85,1.321,16.32

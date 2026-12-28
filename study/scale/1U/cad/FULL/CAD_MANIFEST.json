@@ -1,0 +1,147 @@
+{
+  "size": "1U",
+  "cad": "FULL",
+  "family": "solid reference",
+  "skin_mm": 2.0,
+  "envelope_mm": [
+    100.0,
+    100.0,
+    113.5
+  ],
+  "structure_mass_kg": 0.3536187697546944,
+  "parts": [
+    {
+      "name": "DESIGN_SIDE_XM",
+      "volume_mm3": 16849.0,
+      "bounding_box_mm": [
+        -43.5000001,
+        -41.5000001,
+        5.9999999,
+        -41.4999999,
+        41.5000001,
+        107.5000001
+      ],
+      "sha256": "753c7e7702f5ef40687321467520f6ed5a3eca898e2f90a5f209c39b96ac25a1"
+    },
+    {
+      "name": "DESIGN_SIDE_XP",
+      "volume_mm3": 16849.0,
+      "bounding_box_mm": [
+        41.4999999,
+        -41.5000001,
+        5.9999999,
+        43.5000001,
+        41.5000001,
+        107.5000001
+      ],
+      "sha256": "dfa244159d70631184cd34c34fb73fc8f82f532afea4dbe0a66f1b4458688b8a"
+    },
+    {
+      "name": "DESIGN_SIDE_YM",
+      "volume_mm3": 16849.0,
+      "bounding_box_mm": [
+        -41.5000001,
+        -43.5000001,
+        5.9999999,
+        41.5000001,
+        -41.4999999,
+        107.5000001
+      ],
+      "sha256": "3f0732a8f8a8c3c0679814561267376f4af1096711ca33a6972c96090433fda2"
+    },
+    {
+      "name": "DESIGN_SIDE_YP",
+      "volume_mm3": 16849.0,
+      "bounding_box_mm": [
+        -41.5000001,
+        41.4999999,
+        5.9999999,
+        41.5000001,
+        43.5000001,
+        107.5000001
+      ],
+      "sha256": "ae4ec03786005b0ecdeb2eeb0e11a23897196c87df8fa6245df3f3d6cdef8106"
+    },
+    {
+      "name": "KEEP_BOTTOM_INTERFACE",
+      "volume_mm3": 15386.207361980445,
+      "bounding_box_mm": [
+        -50.0000001,
+        -50.0000001,
+        2.9999999,
+        50.0000001,
+        50.0000001,
+        6.0000001
+      ],
+      "sha256": "18718f8eb21f7d083ed4197816ea42b7e7847f740cf2b394f94d938ed4cf6ae1"
+    },
+    {
+      "name": "KEEP_RAIL_XM_YM",
+      "volume_mm3": 8200.375,
+      "bounding_box_mm": [
+        -50.0000001,
+        -50.0000001,
+        -1e-07,
+        -41.4999999,
+        -41.4999999,
+        113.5000001
+      ],
+      "sha256": "0b16806fc440f347fca1e7eaba82a7cdecf41afae7e163298f45d11d5284ccad"
+    },
+    {
+      "name": "KEEP_RAIL_XM_YP",
+      "volume_mm3": 8200.375,
+      "bounding_box_mm": [
+        -50.0000001,
+        41.4999999,
+        -1e-07,
+        -41.4999999,
+        50.0000001,
+        113.5000001
+      ],
+      "sha256": "58dd4e75552eed0e6e6ef6a72d3cd3cc02585d71274459ff0a4b97e5e836a359"
+    },
+    {
+      "name": "KEEP_RAIL_XP_YM",
+      "volume_mm3": 8200.375,
+      "bounding_box_mm": [
+        41.4999999,
+        -50.0000001,
+        -1e-07,
+        50.0000001,
+        -41.4999999,
+        113.5000001
+      ],
+      "sha256": "0b588e0bc371bb160319750d0d0e2b8e2b6e481db03b958c07ca6ec1ffcf959c"
+    },
+    {
+      "name": "KEEP_RAIL_XP_YP",
+      "volume_mm3": 8200.375,
+      "bounding_box_mm": [
+        41.4999999,
+        41.4999999,
+        -1e-07,
+        50.0000001,
+        50.0000001,
+        113.5000001
+      ],
+      "sha256": "e33c557729a19dde437bcc8168938e4f5a8a9f37a5bb42da0eb3b0fc54de5dd2"
+    },
+    {
+      "name": "KEEP_TOP_INTERFACE",
+      "volume_mm3": 15386.207361980445,
+      "bounding_box_mm": [
+        -50.0000001,
+        -50.0000001,
+        107.4999999,
+        50.0000001,
+        50.0000001,
+        110.5000001
+      ],
+      "sha256": "1a9ebe211591c6c5a1fd9bf24dac0b0f22c433b1295e146e0d5f2afc5dfd12b1"
+    }
+  ],
+  "reference_source": "FULL_REFERENCE",
+  "step_sha256": "4142c1c4e645e143870cf2b5fa8736a9eb5e552b1498a24d825de0245cfab317",
+  "generator_sha256": "9dc27d2ec3a787a0d5265244ffd6d2d9059d6e0c522388425c9dc83a092d81db"
+}
